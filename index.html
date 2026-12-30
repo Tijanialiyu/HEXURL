@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>HEX URL | Shorten. Manage. Connect.</title>
+
+<style>
+:root{
+--bg:#080d0b;
+--panel:#101a15;
+--panel2:#14221a;
+--text:#effff5;
+--muted:#91a99a;
+--green:#00ff85;
+--cyan:#00e5ff;
+--gold:#ffb000;
+--border:rgba(0,255,133,.17);
+}
+body.light{
+--bg:#f3faf5;
+--panel:#ffffff;
+--panel2:#e8f5ed;
+--text:#102019;
+--muted:#64776b;
+--border:rgba(0,130,70,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+transition:.25s;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:var(--panel);
+border-bottom:1px solid var(--border);
+}
+.navbar{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.logo{
+font-size:25px;
+font-weight:1000;
+letter-spacing:1px;
+white-space:nowrap;
+}
+.logo span{color:var(--green)}
+.nav-links{
+display:flex;
+align-items:center;
+gap:22px;
+}
+.nav-links a{
+font-size:12px;
+color:var(--muted);
+transition:.2s;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{
+display:flex;
+align-items:center;
+gap:9px;
+}
+.theme-btn{
+background:var(--panel2);
+border:1px solid var(--border);
+color:var(--text);
+padding:10px 12px;
+border-radius:9px;
+}
+.signin{
+border:1px solid var(--green);
+color:var(--green);
+padding:10px 14px;
+border-radius:8px;
+font-size:11px;
+font-weight:bold;
+}
+.signup{
+background:var(--green);
+color:#00170c;
+padding:11px 15px;
+border-radius:8px;
+font-size:11px;
+font-weight:900;
+}
+.menu-btn{
+display:none;
+background:var(--panel2);
+border:1px solid var(--border);
+color:var(--text);
+padding:9px 12px;
+border-radius:8px;
+font-size:18px;
+}
+
+/* HERO */
+.hero{
+position:relative;
+overflow:hidden;
+padding:95px 0 80px;
+background:
+radial-gradient(ellipse at 15% 10%,rgba(0,255,133,.12),transparent 40%),
+radial-gradient(ellipse at 90% 80%,rgba(0,229,255,.08),transparent 35%);
+}
+.hero-inner{
+max-width:790px;
+margin:auto;
+text-align:center;
+}
+.tag{
+display:inline-block;
+border:1px solid var(--border);
+background:var(--panel);
+color:var(--green);
+padding:9px 15px;
+border-radius:30px;
+font-size:10px;
+font-weight:bold;
+letter-spacing:2px;
+}
+.hero h1{
+font-size:clamp(43px,8vw,78px);
+line-height:1.05;
+letter-spacing:-3px;
+margin:25px 0 17px;
+}
+.hero h1 span{
+color:var(--green);
+text-shadow:0 0 25px rgba(0,255,133,.3);
+}
+.hero p{
+max-width:570px;
+margin:0 auto;
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+.primary-btn,.secondary-btn{
+padding:14px 21px;
+border-radius:9px;
+font-size:12px;
+font-weight:900;
+}
+.primary-btn{
+background:var(--green);
+color:#00170c;
+}
+.secondary-btn{
+border:1px solid var(--border);
+background:var(--panel);
+color:var(--text);
+}
+.primary-btn:hover,.signup:hover{filter:brightness(1.1)}
+.hero-bottom{
+margin-top:45px;
+font-size:10px;
+letter-spacing:3px;
+color:var(--muted);
+}
+
+/* SHORTENER */
+.shortener-section{padding:20px 0 55px}
+.shortener{
+max-width:750px;
+margin:auto;
+padding:24px;
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:17px;
+box-shadow:0 15px 55px rgba(0,0,0,.2);
+}
+.shortener h2{
+font-size:20px;
+margin-bottom:7px;
+}
+.shortener p{
+font-size:12px;
+color:var(--muted);
+margin-bottom:18px;
+}
+.url-form{
+display:flex;
+gap:10px;
+}
+.url-form input{
+flex:1;
+min-width:0;
+padding:15px;
+border:1px solid var(--border);
+background:var(--bg);
+color:var(--text);
+border-radius:9px;
+outline:none;
+font-size:13px;
+}
+.url-form input:focus{border-color:var(--green)}
+.url-form button{
+border:0;
+background:var(--green);
+color:#00170c;
+font-size:11px;
+font-weight:900;
+padding:0 20px;
+border-radius:9px;
+}
+.form-note{
+margin-top:13px;
+font-size:10px;
+color:var(--muted);
+}
+
+/* GENERAL SECTIONS */
+section.content-section{padding:65px 0}
+.section-heading{text-align:center;margin-bottom:35px}
+.kicker{
+font-size:10px;
+letter-spacing:3px;
+color:var(--green);
+font-weight:bold;
+}
+.section-heading h2{
+font-size:clamp(25px,5vw,37px);
+margin:12px 0;
+letter-spacing:-1px;
+}
+.section-heading p{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+max-width:570px;
+margin:auto;
+}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+.feature{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:13px;
+padding:23px;
+transition:.2s;
+}
+.feature:hover{
+transform:translateY(-4px);
+border-color:var(--green);
+}
+.feature-icon{
+font-size:25px;
+margin-bottom:17px;
+}
+.feature h3{font-size:15px;margin-bottom:9px}
+.feature p{
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+}
+
+/* NAVIGATION HUB */
+.hub-section{
+padding:65px 0;
+background:var(--panel);
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+}
+.hub-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.hub-card{
+display:block;
+padding:19px;
+border:1px solid var(--border);
+background:var(--bg);
+border-radius:12px;
+transition:.2s;
+}
+.hub-card:hover{
+border-color:var(--green);
+transform:translateY(-3px);
+}
+.hub-card .icon{font-size:23px;margin-bottom:13px}
+.hub-card h3{font-size:13px;margin-bottom:6px}
+.hub-card p{font-size:10px;color:var(--muted);line-height:1.6}
+.hub-card .arrow{
+display:block;
+color:var(--green);
+font-size:12px;
+margin-top:13px;
+}
+
+/* HOW IT WORKS */
+.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+.step{
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:12px;
+padding:22px;
+}
+.step-number{
+font-size:28px;
+font-weight:1000;
+color:var(--green);
+margin-bottom:15px;
+}
+.step h3{font-size:14px;margin-bottom:8px}
+.step p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* CTA */
+.cta{
+text-align:center;
+padding:55px 25px;
+border:1px solid var(--border);
+border-radius:17px;
+background:
+radial-gradient(ellipse at center,rgba(0,255,133,.10),transparent 75%),
+var(--panel);
+}
+.cta h2{font-size:clamp(25px,5vw,37px);margin-bottom:12px}
+.cta p{
+font-size:13px;
+color:var(--muted);
+margin-bottom:24px;
+}
+
+/* FOOTER */
+footer{
+margin-top:65px;
+background:var(--panel);
+border-top:1px solid var(--border);
+padding:40px 0 20px;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:1.4fr 1fr 1fr;
+gap:30px;
+padding-bottom:30px;
+}
+.footer-brand p{
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+margin-top:12px;
+max-width:290px;
+}
+.footer-col h3{
+font-size:12px;
+margin-bottom:14px;
+color:var(--green);
+letter-spacing:1px;
+}
+.footer-col a{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin:10px 0;
+}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{
+border-top:1px solid var(--border);
+padding-top:20px;
+text-align:center;
+font-size:10px;
+letter-spacing:1px;
+line-height:2.1;
+color:var(--muted);
+}
+.footer-bottom strong{color:var(--green)}
+
+/* MOBILE */
+@media(max-width:900px){
+.nav-links{gap:12px}
+.nav-links a{font-size:10px}
+.features{grid-template-columns:repeat(2,1fr)}
+.hub-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+.navbar{min-height:67px}
+.menu-btn{display:block}
+.nav-links{
+display:none;
+position:absolute;
+top:67px;
+left:0;
+right:0;
+padding:16px 5%;
+background:var(--panel);
+border-bottom:1px solid var(--border);
+flex-direction:column;
+align-items:stretch;
+gap:0;
+}
+.nav-links.open{display:flex}
+.nav-links a{
+padding:13px 5px;
+border-bottom:1px solid var(--border);
+font-size:12px;
+}
+.nav-actions .signin{display:none}
+.nav-actions .signup{padding:10px}
+.hero{padding:70px 0 60px}
+.hero h1{letter-spacing:-2px}
+.url-form{flex-direction:column}
+.url-form button{padding:15px}
+.features{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:380px){
+.hub-grid{grid-template-columns:1fr}
+.logo{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+
+<a href="index.html" class="logo">HEX<span>URL</span></a>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="#features">Features</a>
+<a href="#pages">Explore</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="#footer">Contact</a>
+</nav>
+
+<div class="nav-actions">
+<button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+<a class="signin" href="signin.html">SIGN IN</a>
+<a class="signup" href="signup.html">JOIN HEX URL</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-inner">
+
+<div class="tag">✦ YOUR LINKS. YOUR CONTROL.</div>
+
+<h1>
+SHORTEN.<br>
+<span>MANAGE.</span><br>
+CONNECT.
+</h1>
+
+<p>
+Welcome to HEX URL. A modern link-shortening and management platform designed to make your links easier to share, organise and understand.
+</p>
+
+<div class="hero-buttons">
+<a href="#shortener" class="primary-btn">START SHORTENING ↗</a>
+<a href="signup.html" class="secondary-btn">CREATE ACCOUNT</a>
+</div>
+
+<div class="hero-bottom">
+CODE × CREATE × CONNECT × CHAOS
+</div>
+
+</div>
+</section>
+
+<!-- SHORTENER -->
+<section class="shortener-section" id="shortener">
+<div class="container">
+
+<div class="shortener">
+<h2>⚡ Shorten your URL</h2>
+<p>Paste a long link to get started with HEX URL.</p>
+
+<form class="url-form" id="urlForm">
+<input
+type="url"
+id="longUrl"
+placeholder="https://example.com/your-long-link"
+required
+>
+<button type="submit">SHORTEN LINK ↗</button>
+</form>
+
+<div class="form-note" id="formNote">
+The shortening engine will activate after backend integration.
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="content-section" id="features">
+<div class="container">
+
+<div class="section-heading">
+<div class="kicker">WHAT HEX URL OFFERS</div>
+<h2>More than shorter links.</h2>
+<p>A growing toolkit for creating, managing and understanding your links.</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="feature-icon">↗</div>
+<h3>Smart Link Shortening</h3>
+<p>Turn long web addresses into compact links that are easier to share.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">▦</div>
+<h3>Link Management</h3>
+<p>Keep your saved links organised in one central workspace.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">◷</div>
+<h3>Link Analytics</h3>
+<p>Understand link activity through supported statistics and reports.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">▧</div>
+<h3>QR Code Studio</h3>
+<p>Generate downloadable QR codes for supported web addresses.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">⚙</div>
+<h3>Personal Settings</h3>
+<p>Control your interface preferences and account settings.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">✦</div>
+<h3>Founder Control</h3>
+<p>A dedicated administration interface for platform operations.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE DIRECTORY -->
+<section class="hub-section" id="pages">
+<div class="container">
+
+<div class="section-heading">
+<div class="kicker">HEX URL NAVIGATION</div>
+<h2>Explore the platform.</h2>
+<p>Every major section has its own dedicated page. Choose where you want to go.</p>
+</div>
+
+<div class="hub-grid">
+
+<a href="signin.html" class="hub-card">
+<div class="icon">⇥</div>
+<h3>Sign In</h3>
+<p>Access your existing account.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="signup.html" class="hub-card">
+<div class="icon">♙</div>
+<h3>Create Account</h3>
+<p>Register for HEX URL.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="dashboard.html" class="hub-card">
+<div class="icon">▦</div>
+<h3>Dashboard</h3>
+<p>Your main control workspace.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="links.html" class="hub-card">
+<div class="icon">🔗</div>
+<h3>My Links</h3>
+<p>Manage your saved links.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="analytics.html" class="hub-card">
+<div class="icon">◷</div>
+<h3>Analytics</h3>
+<p>Explore link activity and reports.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="qr.html" class="hub-card">
+<div class="icon">▧</div>
+<h3>QR Studio</h3>
+<p>Create and download QR codes.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="settings.html" class="hub-card">
+<div class="icon">⚙</div>
+<h3>Settings</h3>
+<p>Manage interface preferences.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+<a href="admin.html" class="hub-card">
+<div class="icon">✦</div>
+<h3>Founder Admin</h3>
+<p>Platform administration preview.</p>
+<span class="arrow">OPEN PAGE ↗</span>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="content-section">
+<div class="container">
+
+<div class="section-heading">
+<div class="kicker">THE PROCESS</div>
+<h2>Simple. Direct. Connected.</h2>
+<p>Three simple stages describe the intended link-shortening experience.</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">01</div>
+<h3>Paste your link</h3>
+<p>Enter the long web address you want to share.</p>
+</div>
+
+<div class="step">
+<div class="step-number">02</div>
+<h3>Create your short link</h3>
+<p>HEX URL's shortening service will generate a shorter address once the backend is connected.</p>
+</div>
+
+<div class="step">
+<div class="step-number">03</div>
+<h3>Share and manage</h3>
+<p>Use your link and manage supported activity from your workspace.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="content-section">
+<div class="container">
+
+<div class="cta">
+<div class="kicker">ENTER THE HEX NETWORK</div>
+<h2>Your links deserve better.</h2>
+<p>Create an account and get ready for the HEX URL experience.</p>
+<a href="signup.html" class="primary-btn">CREATE YOUR ACCOUNT ↗</a>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="footer">
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+<a href="index.html" class="logo">HEX<span>URL</span></a>
+<p>
+A modern link-shortening and management platform. Built for simple sharing, organised links and better control.
+</p>
+</div>
+
+<div class="footer-col">
+<h3>PLATFORM</h3>
+<a href="index.html">Homepage</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="links.html">My Links</a>
+<a href="analytics.html">Analytics</a>
+<a href="qr.html">QR Studio</a>
+</div>
+
+<div class="footer-col">
+<h3>ACCOUNT & INFO</h3>
+<a href="signin.html">Sign In</a>
+<a href="signup.html">Create Account</a>
+<a href="settings.html">Settings</a>
+<a href="admin.html">Founder Admin</a>
+<a href="terms.html">Terms of Service</a>
+<a href="privacy.html">Privacy Policy</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<div>99% ___ by TIJANI ALIYU</div>
+<div>HEXWHISPER X CYBERCODECLOWN</div>
+<div><strong>[ACCESS X GRANTED]</strong></div>
+</div>
+
+</div>
+</footer>
+
+<script>
+/* THEME */
+const body=document.body;
+const themeBtn=document.getElementById("themeBtn");
+
+function applyTheme(theme){
+body.classList.toggle("light",theme==="light");
+themeBtn.textContent=theme==="light"?"☾":"☼";
+}
+
+let savedTheme=localStorage.getItem("hexurl-theme")||"dark";
+applyTheme(savedTheme);
+
+themeBtn.addEventListener("click",()=>{
+savedTheme=body.classList.contains("light")?"dark":"light";
+localStorage.setItem("hexurl-theme",savedTheme);
+applyTheme(savedTheme);
+});
+
+/* MOBILE MENU */
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("open");
+menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuBtn.textContent="☰";
+});
+});
+
+/* SHORTENER PREVIEW */
+const urlForm=document.getElementById("urlForm");
+const longUrl=document.getElementById("longUrl");
+const formNote=document.getElementById("formNote");
+
+urlForm.addEventListener("submit",function(event){
+event.preventDefault();
+
+const value=longUrl.value.trim();
+
+if(!value){
+formNote.textContent="Please enter a web address first.";
+return;
+}
+
+try{
+const parsed=new URL(value);
+
+if(!["http:","https:"].includes(parsed.protocol)){
+throw new Error("Invalid protocol");
+}
+
+formNote.textContent="Your URL is valid. The real shortening engine will be activated during backend integration.";
+
+}catch(error){
+formNote.textContent="Please enter a valid URL beginning with https:// or http://";
+}
+});
+</script>
+
+</body>
+</html>
