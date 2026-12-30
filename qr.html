@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>QR Studio | HEX URL</title>
+
+<style>
+:root{
+--bg:#080d0b;
+--panel:#101915;
+--panel2:#14211b;
+--text:#effff6;
+--muted:#8da99a;
+--green:#00ff85;
+--cyan:#00e5ff;
+--gold:#ffb000;
+--border:rgba(255,255,255,.09);
+}
+body.light{
+--bg:#eef8f2;
+--panel:#fff;
+--panel2:#e4f4eb;
+--text:#10251a;
+--muted:#60786a;
+--border:rgba(0,0,0,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+width:245px;
+background:var(--panel);
+border-right:1px solid var(--border);
+padding:25px 17px;
+display:flex;
+flex-direction:column;
+position:fixed;
+top:0;bottom:0;left:0;
+z-index:10;
+}
+.brand{
+display:flex;align-items:center;gap:11px;
+font-size:21px;font-weight:900;
+letter-spacing:1px;margin-bottom:40px;
+}
+.brand-icon{
+width:38px;height:38px;
+display:grid;place-items:center;
+border:1px solid var(--green);
+color:var(--green);border-radius:11px;
+}
+.brand span:last-child{color:var(--green)}
+.nav-label{
+color:var(--muted);font-size:10px;
+letter-spacing:2px;font-weight:bold;
+margin:0 10px 13px;
+}
+.nav a{
+display:flex;align-items:center;gap:12px;
+padding:13px 12px;margin-bottom:5px;
+border-radius:10px;color:var(--muted);
+font-size:13px;
+}
+.nav a:hover,.nav a.active{
+background:var(--panel2);color:var(--green);
+}
+.nav a.active{border-left:3px solid var(--green)}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto}
+.plan{
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:13px;padding:15px;margin-bottom:15px;
+}
+.plan strong{font-size:12px}
+.plan p{color:var(--muted);font-size:11px;margin:8px 0}
+.plan a{color:var(--green);font-size:11px;font-weight:bold}
+.footer-mini{
+font-size:9px;color:var(--muted);
+line-height:1.8;text-align:center;
+}
+
+.main{
+margin-left:245px;
+width:calc(100% - 245px);
+padding:30px;
+max-width:1600px;
+}
+.topbar{
+display:flex;align-items:center;
+justify-content:space-between;
+margin-bottom:32px;
+}
+.mobile-brand{display:none;font-weight:900;font-size:19px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+width:39px;height:39px;
+border:1px solid var(--border);
+border-radius:11px;background:var(--panel);
+color:var(--text);
+}
+.profile{
+display:flex;align-items:center;gap:10px;
+background:var(--panel);
+border:1px solid var(--border);
+padding:7px 12px;border-radius:12px;
+}
+.avatar{
+width:29px;height:29px;
+display:grid;place-items:center;
+border-radius:9px;background:var(--green);
+color:#06120b;font-weight:900;
+}
+.profile small{font-size:11px;color:var(--muted)}
+
+.heading{margin-bottom:27px}
+.heading h1{
+font-size:clamp(25px,4vw,35px);
+letter-spacing:-1px;
+}
+.heading h1 span{color:var(--green)}
+.heading p{font-size:12px;color:var(--muted);margin-top:9px}
+
+.studio{
+display:grid;
+grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+gap:18px;
+align-items:start;
+}
+.panel{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:22px;
+}
+.panel-title{font-size:14px;margin-bottom:7px}
+.panel-description{
+font-size:11px;color:var(--muted);
+line-height:1.7;margin-bottom:23px;
+}
+.field{margin-bottom:20px}
+.field label{
+display:block;font-size:11px;
+font-weight:bold;margin-bottom:9px;
+}
+.field input[type="url"]{
+width:100%;height:47px;
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:10px;padding:0 13px;
+color:var(--text);outline:none;
+font-size:12px;
+}
+.field input:focus{border-color:var(--green)}
+.field input::placeholder{color:var(--muted)}
+.color-row{
+display:grid;grid-template-columns:1fr 1fr;gap:13px;
+}
+.color-control{
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:10px;padding:11px;
+}
+.color-control label{
+display:block;font-size:10px;
+color:var(--muted);margin-bottom:9px;
+}
+.color-control input{
+width:100%;height:35px;
+border:0;background:transparent;
+cursor:pointer;
+}
+.field select{
+width:100%;height:44px;
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:10px;padding:0 12px;
+color:var(--text);font-size:11px;
+}
+.primary-btn{
+width:100%;padding:15px;
+border:0;border-radius:10px;
+background:var(--green);
+color:#06120b;font-size:11px;
+font-weight:900;letter-spacing:.7px;
+}
+.primary-btn:hover{filter:brightness(1.08)}
+.secondary-btn{
+padding:13px 15px;border-radius:10px;
+background:var(--panel2);
+border:1px solid var(--border);
+color:var(--text);font-size:10px;
+font-weight:bold;
+}
+.preview-panel{text-align:center}
+.preview-panel .panel-description{text-align:left}
+.qr-stage{
+min-height:290px;
+display:flex;align-items:center;
+justify-content:center;
+background:var(--panel2);
+border:1px dashed var(--border);
+border-radius:13px;padding:20px;
+}
+.qr-placeholder{
+color:var(--muted);font-size:11px;
+line-height:1.8;
+}
+.qr-placeholder .symbol{
+font-size:60px;display:block;
+color:var(--green);margin-bottom:10px;
+}
+#qrOutput{
+display:none;
+background:white;
+padding:13px;
+border-radius:9px;
+max-width:100%;
+}
+#qrOutput canvas,#qrOutput img{
+display:block;max-width:100%;height:auto;
+}
+.qr-actions{
+display:grid;grid-template-columns:1fr 1fr;
+gap:10px;margin-top:15px;
+}
+.qr-actions button:disabled{opacity:.4;cursor:not-allowed}
+.status-message{
+min-height:18px;
+margin-top:13px;
+font-size:10px;
+color:var(--muted);
+line-height:1.5;
+}
+.tips{
+margin-top:20px;
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:12px;padding:16px;
+}
+.tips strong{font-size:11px}
+.tips p{
+font-size:10px;color:var(--muted);
+line-height:1.8;margin-top:8px;
+}
+.bottom-note{
+text-align:center;color:var(--muted);
+font-size:10px;line-height:1.9;
+padding:35px 0 10px;
+}
+.bottom-note b{color:var(--green)}
+.mobile-nav{display:none}
+
+@media(max-width:950px){
+.sidebar{width:210px}
+.main{margin-left:210px;width:calc(100% - 210px)}
+}
+@media(max-width:760px){
+.studio{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.sidebar{display:none}
+.main{margin:0;width:100%;padding:19px 15px 95px}
+.topbar{margin-bottom:25px}
+.mobile-brand{display:block}
+.profile .user-name{display:none}
+.panel{padding:17px}
+.qr-stage{min-height:250px}
+.mobile-nav{
+display:flex;position:fixed;bottom:0;left:0;right:0;
+background:var(--panel);
+border-top:1px solid var(--border);
+justify-content:space-around;
+padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+z-index:20;
+}
+.mobile-nav a{
+display:flex;flex-direction:column;
+align-items:center;gap:5px;
+color:var(--muted);font-size:9px;
+}
+.mobile-nav a.active{color:var(--green)}
+.mobile-nav span{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<a class="brand" href="index.html">
+<span class="brand-icon">H</span>
+HEX<span>URL</span>
+</a>
+
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<a href="dashboard.html"><span class="nav-icon">▦</span>Overview</a>
+<a href="links.html"><span class="nav-icon">↗</span>My Links</a>
+<a href="analytics.html"><span class="nav-icon">◷</span>Analytics</a>
+<a href="qr.html" class="active"><span class="nav-icon">▦</span>QR Codes</a>
+</nav>
+
+<div class="nav-label" style="margin-top:30px">ACCOUNT</div>
+<nav class="nav">
+<a href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+<a href="index.html"><span class="nav-icon">⌂</span>Visit Website</a>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="plan">
+<strong>HEX FREE PLAN</strong>
+<p>Your link management workspace.</p>
+<a href="settings.html">MANAGE ACCOUNT →</a>
+</div>
+<div class="footer-mini">
+99% ___ by TIJANI ALIYU<br>
+HEXWHISPER X CYBERCODECLOWN<br>
+[ACCESS X GRANTED]
+</div>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div class="mobile-brand">HEX<span style="color:var(--green)">URL</span></div>
+<div class="top-actions">
+<button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+<div class="profile">
+<div class="avatar">H</div>
+<div class="user-name">
+<strong style="font-size:11px">HEX USER</strong>
+<small style="display:block">Free account</small>
+</div>
+</div>
+</div>
+</header>
+
+<section class="heading">
+<h1>QR <span>STUDIO.</span></h1>
+<p>Transform your links into scannable digital experiences.</p>
+</section>
+
+<section class="studio">
+
+<div class="panel">
+<h2 class="panel-title">CONFIGURE YOUR QR</h2>
+<p class="panel-description">
+Enter your destination URL and customize the appearance of your QR code.
+</p>
+
+<div class="field">
+<label for="urlInput">DESTINATION URL</label>
+<input type="url" id="urlInput" placeholder="https://example.com" autocomplete="url">
+</div>
+
+<div class="field">
+<label>QR COLOURS</label>
+<div class="color-row">
+<div class="color-control">
+<label for="foreground">FOREGROUND</label>
+<input type="color" id="foreground" value="#00ff85">
+</div>
+<div class="color-control">
+<label for="background">BACKGROUND</label>
+<input type="color" id="background" value="#ffffff">
+</div>
+</div>
+</div>
+
+<div class="field">
+<label for="qrSize">QR CODE SIZE</label>
+<select id="qrSize">
+<option value="180">Small · 180px</option>
+<option value="240" selected>Medium · 240px</option>
+<option value="300">Large · 300px</option>
+<option value="360">Extra large · 360px</option>
+</select>
+</div>
+
+<button class="primary-btn" id="generateBtn">GENERATE QR CODE →</button>
+
+<div class="tips">
+<strong>HEX TIP</strong>
+<p>For best scanning results, use strong contrast between the QR foreground and background. Test your code with a QR scanner before sharing it.</p>
+</div>
+</div>
+
+<div class="panel preview-panel">
+<h2 class="panel-title">QR PREVIEW</h2>
+<p class="panel-description">
+Your generated QR code will appear here.
+</p>
+
+<div class="qr-stage">
+<div class="qr-placeholder" id="placeholder">
+<span class="symbol">▦</span>
+Your QR code is waiting.<br>
+Enter a URL to begin.
+</div>
+<div id="qrOutput"></div>
+</div>
+
+<div class="qr-actions">
+<button class="primary-btn" id="downloadBtn" disabled>↓ DOWNLOAD PNG</button>
+<button class="secondary-btn" id="resetBtn">RESET</button>
+</div>
+
+<div class="status-message" id="statusMessage" aria-live="polite"></div>
+</div>
+
+</section>
+
+<footer class="bottom-note">
+99% ___ by TIJANI ALIYU<br>
+HEXWHISPER X CYBERCODECLOWN<br>
+<b>[ACCESS X GRANTED]</b>
+</footer>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+<a href="dashboard.html"><span>▦</span>Home</a>
+<a href="links.html"><span>↗</span>Links</a>
+<a href="analytics.html"><span>◷</span>Stats</a>
+<a class="active" href="qr.html"><span>▩</span>QR</a>
+<a href="settings.html"><span>⚙</span>Settings</a>
+</nav>
+
+<!-- QR code generation library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const themeBtn=document.getElementById("themeBtn");
+
+function applyTheme(theme){
+ document.body.classList.toggle("light",theme==="light");
+ themeBtn.textContent=theme==="light"?"☾":"☼";
+}
+
+applyTheme(localStorage.getItem("hexurl-theme")||"dark");
+
+themeBtn.addEventListener("click",()=>{
+ const next=document.body.classList.contains("light")?"dark":"light";
+ localStorage.setItem("hexurl-theme",next);
+ applyTheme(next);
+});
+
+const urlInput=document.getElementById("urlInput");
+const foreground=document.getElementById("foreground");
+const background=document.getElementById("background");
+const qrSize=document.getElementById("qrSize");
+const qrOutput=document.getElementById("qrOutput");
+const placeholder=document.getElementById("placeholder");
+const statusMessage=document.getElementById("statusMessage");
+const generateBtn=document.getElementById("generateBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+const resetBtn=document.getElementById("resetBtn");
+
+let generated=false;
+
+function showStatus(message){
+ statusMessage.textContent=message;
+}
+
+function generateQR(){
+ const raw=urlInput.value.trim();
+
+ if(!raw){
+  showStatus("Please enter a destination URL first.");
+  urlInput.focus();
+  return;
+ }
+
+ let parsed;
+ try{
+  parsed=new URL(raw);
+  if(!["http:","https:"].includes(parsed.protocol)){
+   throw new Error("Invalid protocol");
+  }
+ }catch(error){
+  showStatus("Enter a valid URL beginning with https:// or http://");
+  return;
+ }
+
+ if(typeof QRCode==="undefined"){
+  showStatus("QR library could not load. Check your internet connection and try again.");
+  return;
+ }
+
+ qrOutput.innerHTML="";
+ qrOutput.style.display="block";
+ placeholder.style.display="none";
+
+ const size=Number(qrSize.value);
+
+ try{
+  new QRCode(qrOutput,{
+   text:parsed.href,
+   width:size,
+   height:size,
+   colorDark:foreground.value,
+   colorLight:background.value,
+   correctLevel:QRCode.CorrectLevel.H
+  });
+
+  generated=true;
+  downloadBtn.disabled=false;
+  showStatus("QR code generated successfully.");
+ }catch(error){
+  generated=false;
+  downloadBtn.disabled=true;
+  qrOutput.style.display="none";
+  placeholder.style.display="block";
+  showStatus("Unable to generate QR code. Please try again.");
+ }
+}
+
+generateBtn.addEventListener("click",generateQR);
+
+downloadBtn.addEventListener("click",()=>{
+ if(!generated)return;
+
+ const canvas=qrOutput.querySelector("canvas");
+ const image=qrOutput.querySelector("img");
+ let imageURL="";
+
+ if(canvas){
+  imageURL=canvas.toDataURL("image/png");
+ }else if(image){
+  imageURL=image.src;
+ }
+
+ if(!imageURL){
+  showStatus("QR image is not ready. Try generating again.");
+  return;
+ }
+
+ const link=document.createElement("a");
+ link.href=imageURL;
+ link.download="HEX-URL-QR.png";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ showStatus("Your QR code download has started.");
+});
+
+resetBtn.addEventListener("click",()=>{
+ urlInput.value="";
+ foreground.value="#00ff85";
+ background.value="#ffffff";
+ qrSize.value="240";
+ qrOutput.innerHTML="";
+ qrOutput.style.display="none";
+ placeholder.style.display="block";
+ generated=false;
+ downloadBtn.disabled=true;
+ showStatus("Generator reset.");
+});
+
+[urlInput,foreground,background,qrSize].forEach(element=>{
+ element.addEventListener("keydown",event=>{
+  if(event.key==="Enter" && element===urlInput){
+   generateQR();
+  }
+ });
+});
+</script>
+</body>
+</html>
