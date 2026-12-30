@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>HEX URL | Founder Control Centre</title>
+<style>
+:root{
+--bg:#080d0b;
+--panel:#101a15;
+--panel2:#14221a;
+--text:#effff5;
+--muted:#91a99a;
+--green:#00ff85;
+--cyan:#00e5ff;
+--gold:#ffb000;
+--red:#ff5364;
+--border:rgba(0,255,133,.16);
+--shadow:0 12px 35px rgba(0,0,0,.25);
+}
+body.light{
+--bg:#f3faf5;
+--panel:#ffffff;
+--panel2:#e8f5ed;
+--text:#102019;
+--muted:#64776b;
+--border:rgba(0,130,70,.18);
+--shadow:0 12px 35px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+min-height:100vh;transition:.25s;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+width:245px;background:var(--panel);
+border-right:1px solid var(--border);
+padding:25px 16px;position:fixed;inset:0 auto 0 0;
+display:flex;flex-direction:column;z-index:5;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;padding:4px 10px 25px}
+.logo span{color:var(--green)}
+.admin-tag{
+margin:0 10px 25px;padding:10px;
+border:1px solid var(--border);border-radius:10px;
+color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:1.5px;
+}
+.nav-label{font-size:10px;color:var(--muted);padding:0 11px 10px;letter-spacing:2px}
+.nav a{
+display:block;padding:12px 13px;margin:4px 0;
+border-radius:9px;color:var(--muted);font-size:13px;
+transition:.2s;
+}
+.nav a:hover,.nav a.active{background:var(--panel2);color:var(--green)}
+.nav a.active{border-left:3px solid var(--green)}
+.side-bottom{margin-top:auto}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.eyebrow{font-size:10px;color:var(--green);letter-spacing:2px;font-weight:bold;margin-bottom:8px}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:-1px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:7px}
+.top-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{
+border:1px solid var(--border);background:var(--panel);
+color:var(--text);padding:11px 13px;border-radius:9px;
+}
+.status{
+font-size:10px;color:var(--gold);border:1px solid rgba(255,176,0,.3);
+padding:9px 11px;border-radius:8px;font-weight:bold;
+}
+.notice{
+background:rgba(255,176,0,.08);
+border:1px solid rgba(255,176,0,.25);
+border-radius:12px;padding:15px;margin-bottom:23px;
+font-size:12px;line-height:1.7;color:var(--text);
+}
+.notice strong{color:var(--gold)}
+.section-title{font-size:15px;margin:28px 0 14px}
+.stats{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+}
+.stat{
+background:var(--panel);border:1px solid var(--border);
+padding:19px;border-radius:13px;box-shadow:var(--shadow);
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{font-size:20px}
+.stat-name{font-size:11px;color:var(--muted)}
+.stat-value{font-size:26px;font-weight:900;margin-top:17px;color:var(--text)}
+.stat-note{font-size:10px;color:var(--muted);margin-top:7px}
+.grid{
+display:grid;grid-template-columns:1.2fr .8fr;gap:15px;
+}
+.panel{
+background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:19px;min-width:0;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.panel-head h3{font-size:14px}
+.panel-head span{font-size:10px;color:var(--muted)}
+.activity-empty{
+min-height:145px;display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:10px;text-align:center;color:var(--muted);
+font-size:12px;background:var(--panel2);border-radius:9px;padding:20px;
+}
+.activity-empty b{font-size:27px;color:var(--green)}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{
+border:1px solid var(--border);border-radius:10px;
+padding:14px;background:var(--panel2);
+}
+.quick b{display:block;font-size:12px;margin-bottom:7px}
+.quick small{font-size:10px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);font-size:11px}
+th{color:var(--muted);font-weight:600}
+td{color:var(--text)}
+.empty-row{text-align:center;color:var(--muted);padding:28px}
+.system-list{display:grid;gap:12px}
+.system-item{display:flex;justify-content:space-between;gap:12px;font-size:11px}
+.system-item span:first-child{color:var(--muted)}
+.pending{color:var(--gold)}
+.offline{color:var(--muted)}
+.green{color:var(--green)}
+.admin-footer{
+margin-top:35px;padding:22px 5px;border-top:1px solid var(--border);
+text-align:center;line-height:2;font-size:10px;color:var(--muted);
+letter-spacing:1px;
+}
+.admin-footer strong{color:var(--green)}
+.mobile-nav{display:none}
+@media(max-width:1000px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.sidebar{display:none}
+.main{margin:0;width:100%;padding:20px 15px 90px}
+.topbar{align-items:flex-start}
+.top-actions{flex-direction:column;align-items:flex-end}
+.status{font-size:9px}
+.mobile-nav{
+display:flex;position:fixed;bottom:0;left:0;right:0;
+background:var(--panel);border-top:1px solid var(--border);
+padding:10px 4px;justify-content:space-around;z-index:10;
+}
+.mobile-nav a{font-size:10px;color:var(--muted);text-align:center}
+.mobile-nav a span{display:block;font-size:17px;margin-bottom:4px}
+}
+@media(max-width:380px){
+.stats{gap:8px}
+.stat{padding:13px}
+.stat-value{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="logo">HEX<span>URL</span></div>
+<div class="admin-tag">✦ FOUNDER CONTROL CENTRE</div>
+
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<a href="dashboard.html">▦ Dashboard</a>
+<a href="links.html">↗ My Links</a>
+<a href="analytics.html">◷ Analytics</a>
+<a href="qr.html">▧ QR Studio</a>
+<a href="settings.html">⚙ Settings</a>
+</nav>
+
+<div class="side-bottom">
+<div class="nav-label">PLATFORM</div>
+<nav class="nav">
+<a class="active" href="admin.html">✦ Founder Admin</a>
+<a href="index.html">⌂ Visit Homepage</a>
+<a href="signin.html">⇥ Sign In</a>
+</nav>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<div class="eyebrow">HEX URL / PRIVATE OPERATIONS</div>
+<h1>Founder Control</h1>
+<p class="subtitle">Platform overview and administration centre.</p>
+</div>
+<div class="top-actions">
+<div class="status">● FRONTEND PREVIEW</div>
+<button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+</div>
+</header>
+
+<div class="notice">
+<strong>⚠ SECURITY NOTICE</strong><br>
+This page is currently a frontend preview. It is not protected by founder authentication yet. Do not use it to manage real users or sensitive information. Server-side founder access will be enforced during backend integration.
+</div>
+
+<h2 class="section-title">Platform overview</h2>
+
+<section class="stats">
+<div class="stat">
+<div class="stat-top"><span class="stat-name">REGISTERED USERS</span><span class="stat-icon">♙</span></div>
+<div class="stat-value">--</div>
+<div class="stat-note">Awaiting database connection</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-name">TOTAL SHORT LINKS</span><span class="stat-icon">↗</span></div>
+<div class="stat-value">--</div>
+<div class="stat-note">Awaiting database connection</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-name">TOTAL CLICKS</span><span class="stat-icon">◉</span></div>
+<div class="stat-value">--</div>
+<div class="stat-note">Awaiting analytics data</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-name">REPORTED LINKS</span><span class="stat-icon">⚑</span></div>
+<div class="stat-value">--</div>
+<div class="stat-note">Awaiting moderation system</div>
+</div>
+</section>
+
+<h2 class="section-title">Operations overview</h2>
+
+<section class="grid">
+<div class="panel">
+<div class="panel-head">
+<h3>Platform activity</h3>
+<span>LIVE DATA NOT CONNECTED</span>
+</div>
+<div class="activity-empty">
+<b>⌁</b>
+<strong>Activity feed is waiting</strong>
+<p>Real platform activity will appear here after backend integration.</p>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>Quick operations</h3>
+<span>CONTROL SHORTCUTS</span>
+</div>
+<div class="quick-grid">
+<a class="quick" href="dashboard.html">
+<b>▦ Dashboard</b>
+<small>Open user workspace</small>
+</a>
+<a class="quick" href="links.html">
+<b>↗ Links</b>
+<small>Open link manager</small>
+</a>
+<a class="quick" href="analytics.html">
+<b>◷ Analytics</b>
+<small>View analytics layout</small>
+</a>
+<a class="quick" href="settings.html">
+<b>⚙ Settings</b>
+<small>Open preferences</small>
+</a>
+</div>
+</div>
+</section>
+
+<h2 class="section-title">User management</h2>
+<section class="panel">
+<div class="panel-head">
+<h3>Registered accounts</h3>
+<span>DATABASE PENDING</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>USER</th>
+<th>EMAIL</th>
+<th>ROLE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="4" class="empty-row">No account records loaded yet.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<h2 class="section-title">Link moderation</h2>
+<section class="panel">
+<div class="panel-head">
+<h3>Reported and flagged links</h3>
+<span>MODERATION PENDING</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>SHORT LINK</th>
+<th>REPORT REASON</th>
+<th>DATE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="4" class="empty-row">No moderation records available yet.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<h2 class="section-title">System status</h2>
+<section class="panel">
+<div class="system-list">
+<div class="system-item"><span>Frontend interface</span><strong class="green">● BUILT</strong></div>
+<div class="system-item"><span>Authentication</span><strong class="pending">○ NOT CONNECTED</strong></div>
+<div class="system-item"><span>Database</span><strong class="pending">○ NOT CONNECTED</strong></div>
+<div class="system-item"><span>Short-link engine</span><strong class="pending">○ NOT CONNECTED</strong></div>
+<div class="system-item"><span>Analytics engine</span><strong class="pending">○ NOT CONNECTED</strong></div>
+<div class="system-item"><span>Founder authorization</span><strong class="pending">○ NOT CONNECTED</strong></div>
+</div>
+</section>
+
+<footer class="admin-footer">
+<div>99% ___ by TIJANI ALIYU</div>
+<div>HEXWHISPER X CYBERCODECLOWN</div>
+<div><strong>[ACCESS X GRANTED]</strong></div>
+</footer>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+<a href="dashboard.html"><span>▦</span>Dashboard</a>
+<a href="links.html"><span>↗</span>Links</a>
+<a href="analytics.html"><span>◷</span>Analytics</a>
+<a href="qr.html"><span>▧</span>QR</a>
+<a href="admin.html"><span>✦</span>Admin</a>
+</nav>
+
+<script>
+const body=document.body;
+const themeBtn=document.getElementById("themeBtn");
+
+function applyTheme(theme){
+body.classList.toggle("light",theme==="light");
+themeBtn.textContent=theme==="light"?"☾":"☼";
+}
+
+let savedTheme=localStorage.getItem("hexurl-theme")||"dark";
+applyTheme(savedTheme);
+
+themeBtn.addEventListener("click",()=>{
+savedTheme=body.classList.contains("light")?"dark":"light";
+localStorage.setItem("hexurl-theme",savedTheme);
+applyTheme(savedTheme);
+});
+</script>
+</body>
+</html>
